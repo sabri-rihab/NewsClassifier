@@ -1,0 +1,67 @@
+Contexte du projet
+Les plateformes d’information digitale publient chaque jour un volume massif d’articles. Organiser et catégoriser ces contenus à la main n’est plus viable : il faut automatiser la classification.
+
+En tant que développeur en intelligence artificielle, vous concevez une solution capable de classer automatiquement un article dans l’une des quatre catégories suivantes :
+
+World : actualités internationales
+Sports : actualités sportives
+Business : actualités économiques et financières
+Sci/Tech : actualités scientifiques et technologiques
+Le projet repose sur une pipeline NLP qui compare plusieurs techniques de représentation vectorielle des mots et plusieurs architectures de Deep Learning.
+
+Objectifs pédagogiques
+À l’issue du projet, vous serez capable de :
+mener une analyse exploratoire sur un corpus textuel,
+construire une pipeline de prétraitement et de préparation de séquences,
+apprendre des embeddings avec Keras et avec Word2Vec (CBOW et Skip-Gram),
+entraîner, comparer et évaluer des modèles SimpleRNN et LSTM,
+analyser l’impact du fine-tuning des embeddings,
+déployer un modèle dans une application Streamlit.
+Partie 1 : Acquisition des données et EDA
+Dataset AG News : https://huggingface.co/datasets/SetFit/ag_news
+Chargement du dataset et conversion en DataFrame pandas.
+Analyse des dimensions, des valeurs manquantes et des doublons.
+Distribution des classes (Class Distribution).
+Fréquence des mots (Word Frequency) / Word Cloud.
+Longueur des articles (Document Length).
+Partie 2 : Prétraitement et préparation des données
+Text Normalization : mise en minuscules, nettoyage par regex, normalisation des espaces.
+Stratified Train / Validation / Test Split.
+Tokenization et Vocabulary Construction avec Keras.
+Integer Encoding, OOV Handling et Sequence Padding.
+Encodage des quatre catégories.
+Partie 3 : Expérimentation 1, Keras Embedding
+Utiliser la couche Embedding de TensorFlow/Keras pour apprendre les représentations des mots pendant l’entraînement supervisé.
+
+Définir vocabsize, embeddingdim et max_length.
+Initialiser une couche Embedding avec des poids aléatoires.
+Développer et entraîner un modèle Embedding + SimpleRNN.
+Développer et entraîner un modèle Embedding + LSTM.
+Analyser les courbes d’apprentissage et les performances des deux modèles.
+Partie 4 : Expérimentation 2, Word2Vec
+Utiliser Gensim avec les deux approches CBOW ou Skip-Gram (trainable=True/False).
+
+Entraîner Word2Vec sur le corpus d’entraînement.
+Configurer les hyperparamètres : vectorsize, window, mincount, epochs.
+Construire les matrices d’embeddings (Embedding Matrix).
+Initialiser les couches Embedding de Keras avec les vecteurs Word2Vec.
+Développer et entraîner un modèle Word2Vec + SimpleRNN.
+Développer et entraîner un modèle Word2Vec + LSTM.
+Partie 5 : Évaluation et comparaison des modèles
+Évaluer tous les modèles sur le même ensemble de test avec :
+
+Accuracy,
+Precision, Recall et F1-score,
+Confusion Matrix.
+Analyses demandées :
+
+Keras Embedding vs Word2Vec,
+SimpleRNN vs LSTM,
+impact du fine-tuning des embeddings,
+justification du choix du meilleur modèle.
+Partie 6 : Déploiement avec Streamlit
+Développer une application permettant à l’utilisateur de :
+saisir ou importer un article d’actualité,
+appliquer le preprocessing, la tokenisation et le padding,
+obtenir une prédiction avec le modèle sauvegardé,
+visualiser la catégorie prédite et les probabilités associées.
