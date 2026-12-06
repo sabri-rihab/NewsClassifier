@@ -1,0 +1,121 @@
+Issue ID,Parent ID,Summary,Issue Type,Assignee,Start date,Due date,Labels,Description
+1,,Initialiser le dépôt Git et la structure du projet,Task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,"Objectif : un dépôt commun prêt pour travailler en parallèle sans conflits.
+Livrable : repo avec arborescence + règles de branches.
+Débloque : toutes les tâches."
+2,1,"Créer le repo + .gitignore (data/raw, data/processed, models/*.keras, venv)",Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Exclure les fichiers lourds du versionnement.
+3,1,Créer l'arborescence notebooks/ src/ models/ reports/figures reports/histories app/,Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Un notebook par membre et par partie pour éviter les conflits de merge (ex. 03_emb_lstm_A.ipynb).
+4,1,"Rédiger un README squelette (objectif, structure, comment lancer)",Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Sera complété à la fin.
+5,1,"Inviter le binôme et fixer les règles Git (1 branche par membre, PR vers main)",Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Convention : feature/<membre>-<tâche>. Ne jamais push directement sur main.
+6,,Configurer l'environnement et la configuration commune,Task,rihabsabri21@gmail.com,2026-12-01,2026-12-01,Membre_B,"Objectif : mêmes versions et mêmes hyperparamètres partagés chez les deux membres.
+Livrable : requirements.txt + src/config.py + src/utils.py.
+Débloque : toutes les tâches de modélisation."
+7,6,requirements.txt avec versions figées,Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-01,Membre_B,"tensorflow, gensim, pandas, numpy, scikit-learn, matplotlib, seaborn, wordcloud, datasets, streamlit."
+8,6,"Créer src/config.py (SEED, chemins, VOCAB_SIZE, MAX_LENGTH, EMBEDDING_DIM, BATCH_SIZE, EPOCHS)",Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-01,Membre_B,"Valeurs provisoires, mises à jour après l'EDA. EMBEDDING_DIM = vector_size Word2Vec (ex. 100) pour une comparaison équitable."
+9,6,"Fonction set_seed() (random, numpy, tensorflow) dans src/utils.py",Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-01,Membre_B,Reproductibilité des résultats entre les deux machines.
+10,6,Vérifier l'installation chez les deux membres,Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-01,Membre_B,Import de tous les paquets OK + test GPU/CPU.
+11,,Partie 1 - Acquisition des données et EDA,Task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,"Objectif : comprendre le corpus AG News et fixer MAX_LENGTH.
+Livrable : notebooks/01_eda.ipynb + figures dans reports/figures.
+Débloque : MAX_LENGTH pour le prétraitement (à livrer en priorité)."
+12,11,Charger SetFit/ag_news et convertir train/test en DataFrame,Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Vérifier les colonnes text / label / label_text. Sauvegarder en parquet dans data/raw.
+13,11,"Analyser dimensions, types, valeurs manquantes et doublons",Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,"df.shape, df.isna().sum(), duplicated(). Documenter la décision sur les doublons et la communiquer à Membre_B."
+14,11,Visualiser la distribution des classes (train et test),Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Countplot des 4 catégories + commentaire sur l'équilibre.
+15,11,Fréquence des mots et Word Cloud (global et par catégorie),Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Top-N mots avec et sans stopwords.
+16,11,Analyser la longueur des articles et proposer MAX_LENGTH (PRIORITAIRE),Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,"Histogramme + boxplot par classe, percentiles 90/95/99. Mettre à jour MAX_LENGTH dans src/config.py dès que possible."
+17,11,Rédiger la synthèse de l'EDA dans le notebook,Sub-task,laksimiaymane54@gmail.com,2026-12-01,2026-12-01,Membre_A,Conclusions utiles pour le prétraitement et la soutenance.
+18,,Partie 2 - Prétraitement et préparation des données,Task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,"Objectif : pipeline de prétraitement réutilisable (entraînement + Streamlit) et données prêtes à l'emploi.
+Livrable : src/preprocessing.py + data/processed/ + tokenizer.json + labels.json.
+Ordre important : livrer d'abord clean_text + split (débloque Word2Vec de Membre_A), puis tokenisation/padding."
+19,18,Écrire clean_text() dans src/preprocessing.py,Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,"Minuscules, regex (HTML, URLs, caractères spéciaux, chiffres), normalisation des espaces. Tester sur quelques exemples."
+20,18,Split stratifié Train / Validation / Test et sauvegarde (PRIORITAIRE),Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,"Validation extraite du train (ex. 10 %), stratify=label, random_state=SEED. Vérifier les proportions. Sauvegarder les textes nettoyés : débloque l'entraînement Word2Vec."
+21,18,Tokenizer Keras fit sur le train uniquement + analyse du vocabulaire,Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,oov_token='<OOV>'. Analyser la couverture pour fixer VOCAB_SIZE dans config.py.
+22,18,"Integer encoding, padding et mesure du taux d'OOV",Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,"texts_to_sequences + pad_sequences(maxlen=MAX_LENGTH, padding='post', truncating='post'). Taux d'OOV sur val/test."
+23,18,Encoder les 4 catégories,Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,Labels entiers (sparse_categorical_crossentropy). Mapping id -> nom dans labels.json.
+24,18,Sauvegarder les artefacts + fonction load_processed_data(),Sub-task,rihabsabri21@gmail.com,2026-12-01,2026-12-02,Membre_B,"X_train/X_val/X_test, y_*, tokenizer.json, labels.json. Une seule fonction de chargement utilisée par les deux membres."
+25,,Utilitaires communs de modélisation et d'entraînement,Task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,"Objectif : les deux membres construisent et entraînent leurs modèles avec exactement le même code.
+Livrable : src/models.py + src/train.py.
+Peut démarrer avant la fin du prétraitement (tester avec des données factices)."
+26,25,"build_model(rnn_type, embedding_matrix=None, trainable=True) dans src/models.py",Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,"Embedding(VOCAB_SIZE, EMBEDDING_DIM, input_length=MAX_LENGTH) -> SimpleRNN ou LSTM -> Dropout -> Dense(4, softmax). Poids aléatoires si embedding_matrix=None."
+27,25,train_model() avec EarlyStopping et ModelCheckpoint,Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,"EarlyStopping(monitor='val_loss', patience=2, restore_best_weights=True). Sauvegarder le modèle (.keras) dans models/ et l'historique en JSON dans reports/histories/."
+28,25,plot_history() : courbes loss/accuracy train vs validation,Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,Sauvegarde automatique de la figure dans reports/figures/.
+29,25,Fixer la convention de nommage des modèles,Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,"emb_rnn, emb_lstm, w2v_cbow_rnn_frozen, w2v_cbow_rnn_ft, w2v_sg_lstm_frozen, etc. Partager dans le README."
+30,,Word2Vec : entraîner CBOW / Skip-Gram et construire les matrices d'embeddings,Task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,"Objectif : fournir les matrices Word2Vec utilisées par les deux membres.
+Livrable : src/embeddings.py + models/w2v_cbow.model, w2v_sg.model + data/processed/emb_matrix_cbow.npy, emb_matrix_sg.npy.
+Bloqué par : split + tokenizer (Membre_B). Débloque : Word2Vec + LSTM (Membre_B)."
+31,30,Préparer le corpus tokenisé à partir du train nettoyé,Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Listes de tokens obtenues avec la même clean_text() que le reste de la pipeline.
+32,30,Entraîner Word2Vec CBOW (sg=0),Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,"Configurer vector_size (= EMBEDDING_DIM), window, min_count, epochs. Justifier les valeurs."
+33,30,Entraîner Word2Vec Skip-Gram (sg=1),Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Mêmes hyperparamètres que CBOW pour une comparaison équitable.
+34,30,Vérifier la qualité des vecteurs (most_similar),Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,"Ex. 'football', 'market', 'computer' : les voisins doivent être cohérents. Garder des exemples pour la soutenance."
+35,30,"build_embedding_matrix(w2v, word_index) dans src/embeddings.py",Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Matrice (VOCAB_SIZE x EMBEDDING_DIM) alignée sur le word_index du Tokenizer. Mots absents : vecteur nul. Mesurer la couverture.
+36,30,Sauvegarder les matrices CBOW et Skip-Gram et prévenir Membre_B,Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,emb_matrix_cbow.npy et emb_matrix_sg.npy dans data/processed/.
+37,,Développer et entraîner un modèle Embedding + SimpleRNN,Task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,"Objectif : modèle de référence avec embeddings appris (poids aléatoires).
+Livrable : models/emb_rnn.keras + historique + courbes.
+Bloqué par : prétraitement + utilitaires de modélisation."
+38,37,Construire le modèle Embedding aléatoire + SimpleRNN + Dense softmax(4),Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,Via build_model('simplernn'). Afficher model.summary().
+39,37,"Choisir les hyperparamètres (units, dropout, learning rate, batch size)",Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,Faire 1 à 2 essais rapides sur un sous-échantillon si besoin.
+40,37,Entraîner avec EarlyStopping + ModelCheckpoint,Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,Sauvegarder models/emb_rnn.keras et l'historique JSON.
+41,37,Tracer et analyser les courbes d'apprentissage,Sub-task,rihabsabri21@gmail.com,2026-12-02,2026-12-02,Membre_B,Loss/accuracy train vs validation. Commenter overfitting / underfitting / convergence.
+42,,Développer et entraîner un modèle Embedding + LSTM,Task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,"Objectif : comparer LSTM et SimpleRNN avec embeddings appris (poids aléatoires).
+Livrable : models/emb_lstm.keras + historique + courbes.
+Bloqué par : prétraitement + utilitaires de modélisation."
+43,42,Construire le modèle Embedding aléatoire + LSTM + Dense softmax(4),Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Via build_model('lstm'). Afficher model.summary().
+44,42,"Choisir les hyperparamètres (units, dropout, learning rate, batch size)",Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,"Garder les mêmes réglages communs que Embedding + SimpleRNN quand c'est possible, pour une comparaison équitable."
+45,42,Entraîner avec EarlyStopping + ModelCheckpoint,Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Sauvegarder models/emb_lstm.keras et l'historique JSON.
+46,42,Tracer et analyser les courbes d'apprentissage,Sub-task,laksimiaymane54@gmail.com,2026-12-02,2026-12-02,Membre_A,Loss/accuracy train vs validation. Commenter overfitting / underfitting / convergence.
+47,,Développer et entraîner un modèle Word2Vec + SimpleRNN,Task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,"Objectif : 4 variantes SimpleRNN initialisées avec Word2Vec (CBOW / Skip-Gram x trainable=False / True).
+Livrable : 4 modèles .keras + historiques + courbes.
+Bloqué par : matrices Word2Vec + utilitaires de modélisation."
+48,47,Entraîner Word2Vec CBOW + SimpleRNN (trainable=False),Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,w2v_cbow_rnn_frozen.
+49,47,Entraîner Word2Vec CBOW + SimpleRNN (trainable=True),Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,w2v_cbow_rnn_ft.
+50,47,Entraîner Word2Vec Skip-Gram + SimpleRNN (trainable=False),Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,w2v_sg_rnn_frozen.
+51,47,Entraîner Word2Vec Skip-Gram + SimpleRNN (trainable=True),Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,w2v_sg_rnn_ft.
+52,47,Tracer et analyser les courbes des 4 variantes,Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,"Premières observations : CBOW vs Skip-Gram, figé vs fine-tuné."
+53,,Développer et entraîner un modèle Word2Vec + LSTM,Task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,"Objectif : 4 variantes LSTM initialisées avec Word2Vec (CBOW / Skip-Gram x trainable=False / True).
+Livrable : 4 modèles .keras + historiques + courbes.
+Bloqué par : matrices Word2Vec (Membre_A) + utilitaires de modélisation."
+54,53,Entraîner Word2Vec CBOW + LSTM (trainable=False),Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,w2v_cbow_lstm_frozen.
+55,53,Entraîner Word2Vec CBOW + LSTM (trainable=True),Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,w2v_cbow_lstm_ft.
+56,53,Entraîner Word2Vec Skip-Gram + LSTM (trainable=False),Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,w2v_sg_lstm_frozen.
+57,53,Entraîner Word2Vec Skip-Gram + LSTM (trainable=True),Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,w2v_sg_lstm_ft.
+58,53,Tracer et analyser les courbes des 4 variantes,Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-03,Membre_B,"Premières observations : CBOW vs Skip-Gram, figé vs fine-tuné."
+59,,Écrire le script d'évaluation commun,Task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,"Objectif : tous les modèles évalués de la même façon sur le même test set.
+Livrable : src/evaluate.py + reports/results.csv.
+Peut être écrit pendant que les modèles s'entraînent."
+60,59,"evaluate(model, X_test, y_test) : accuracy, precision, recall, F1 (macro et par classe)",Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,Utiliser sklearn.metrics. Mesurer aussi le temps d'inférence.
+61,59,classification_report + matrice de confusion (heatmap),Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,Figure sauvegardée dans reports/figures/cm_<nom_modele>.png.
+62,59,Ajouter automatiquement chaque résultat à reports/results.csv,Sub-task,laksimiaymane54@gmail.com,2026-12-03,2026-12-03,Membre_A,"Colonnes : modèle, embedding, rnn, trainable, accuracy, precision, recall, f1, epochs, temps d'entraînement, nb de paramètres."
+63,,Évaluer mes modèles + analyses Keras Embedding vs Word2Vec et CBOW vs Skip-Gram,Task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,"Objectif : évaluer les 5 modèles de Membre_A et rédiger deux des analyses demandées.
+Livrable : section d'analyse dans notebooks/05_evaluation.ipynb."
+64,63,Évaluer emb_lstm et les 4 variantes Word2Vec + SimpleRNN,Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,Avec src/evaluate.py.
+65,63,Analyse : Keras Embedding vs Word2Vec,Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,À partir de results.csv (les 10 modèles). Tableau + graphique + conclusion.
+66,63,Analyse : CBOW vs Skip-Gram,Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,Comparer à architecture et trainable égaux.
+67,,Évaluer mes modèles + analyses SimpleRNN vs LSTM et impact du fine-tuning,Task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,"Objectif : évaluer les 5 modèles de Membre_B et rédiger les deux autres analyses demandées.
+Livrable : section d'analyse dans notebooks/05_evaluation.ipynb."
+68,67,Évaluer emb_rnn et les 4 variantes Word2Vec + LSTM,Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Avec src/evaluate.py.
+69,67,Analyse : SimpleRNN vs LSTM,Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,À embedding égal. Inclure le temps d'entraînement et le nombre de paramètres.
+70,67,Analyse : impact du fine-tuning (trainable=True vs False),Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Comparer frozen vs ft pour chaque combinaison.
+71,,Choisir et justifier le meilleur modèle,Task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,"Objectif : sélection argumentée du modèle déployé.
+Livrable : tableau récapitulatif final + models/final/.
+Bloqué par : les deux tâches d'évaluation."
+72,71,Construire le tableau récapitulatif des 10 modèles + graphique,Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Trié par F1 macro.
+73,71,"Justifier le choix (métriques, stabilité des courbes, temps, taille)",Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Paragraphe pour le rapport et la soutenance.
+74,71,Exporter le modèle final + tokenizer + config dans models/final/,Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Prévenir Membre_A pour le pipeline d'inférence.
+75,,Partie 6 - Pipeline d'inférence pour Streamlit,Task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,"Objectif : prédire la catégorie d'un texte brut avec exactement le même prétraitement qu'à l'entraînement.
+Livrable : src/predict.py.
+Peut démarrer avec n'importe quel modèle sauvegardé, puis basculer sur models/final/."
+76,75,"predict(text) -> (catégorie, probabilités) dans src/predict.py",Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,clean_text -> tokenizer -> pad_sequences(MAX_LENGTH) -> model.predict.
+77,75,"Chargement du modèle, du tokenizer et des labels mis en cache",Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,@st.cache_resource dans l'app.
+78,75,Tester avec de vrais articles des 4 catégories,Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,Garder les exemples pour la démo.
+79,,Partie 6 - Interface Streamlit,Task,rihabsabri21@gmail.com,2026-12-03,2026-12-04,Membre_B,"Objectif : interface utilisateur de l'application.
+Livrable : app/app.py.
+Peut démarrer avec une fonction predict factice, puis brancher src/predict.py de Membre_A."
+80,79,Zone de saisie de texte + import de fichier .txt,Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-04,Membre_B,Gérer les entrées vides avec un message clair.
+81,79,Afficher la catégorie prédite et un bar chart des probabilités,Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-04,Membre_B,"4 classes, triées."
+82,79,Brancher src/predict.py et tester l'app de bout en bout,Sub-task,rihabsabri21@gmail.com,2026-12-03,2026-12-04,Membre_B,streamlit run app/app.py.
+83,,"Livrables, documentation et soutenance",Task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,"Objectif : rendre un projet propre et préparer la soutenance avant le 04/12/2026 à minuit.
+Chaque sous-tâche a son propre responsable."
+84,83,"Compléter le README (installation, structure, résultats, lancement de l'app, captures)",Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,
+85,83,Nettoyer le code et vérifier que les notebooks s'exécutent de bout en bout,Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,"requirements à jour, lien de téléchargement des modèles s'ils sont trop lourds."
+86,83,"Slides : contexte, EDA, prétraitement, Word2Vec",Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,
+87,83,"Slides : expériences, résultats, choix du modèle, démo Streamlit",Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,
+88,83,Répétition de la soutenance (répartition de la parole),Sub-task,laksimiaymane54@gmail.com,2026-12-04,2026-12-04,Membre_A,Les deux membres.
+89,83,"Revue croisée, test sur machine propre et rendu final avant minuit",Sub-task,rihabsabri21@gmail.com,2026-12-04,2026-12-04,Membre_B,Push final sur main.

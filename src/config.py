@@ -1,22 +1,21 @@
-"""Shared configuration for the News Classifier project.
-
-Both members import their paths and hyperparameters from here, so the
-models are trained and compared under the same conditions.
-Change a value here (and tell your teammate) rather than in a notebook.
-"""
 from pathlib import Path
 
-# --- Reproducibility -------------------------------------------------------
 SEED = 42
+MAX_LENGTH = 63
+VOCAB_SIZE = 30000
+OOV_TOKEN = "<OOV>"
+
+
+{0: 'World', 1: 'Sports', 2: 'Business', 3: 'Sci/Tech'}
 
 # --- Paths -----------------------------------------------------------------
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
-RAW_TRAIN_PATH = DATA_DIR / "train.jsonl"      # AG News train (120,000 articles)
-RAW_TEST_PATH = DATA_DIR / "test.jsonl"        # AG News test (7,600 articles)
-PROCESSED_DIR = DATA_DIR / "processed"         # padded sequences, labels, embedding matrices
+RAW_TRAIN_PATH = DATA_DIR / "train.jsonl"      # 120 000 articles
+RAW_TEST_PATH = DATA_DIR / "test.jsonl"        # 7 600 articles
+PROCESSED_DIR = DATA_DIR / "processed"         
 
-MODELS_DIR = ROOT_DIR / "models"               # trained .keras models + Word2Vec models
+MODELS_DIR = ROOT_DIR / "models"               
 FINAL_MODEL_DIR = MODELS_DIR / "final"         # model deployed in Streamlit
 
 REPORTS_DIR = ROOT_DIR / "reports"
@@ -32,7 +31,7 @@ CLASS_NAMES = ["World", "Sports", "Business", "Sci/Tech"]   # index = label id
 NUM_CLASSES = len(CLASS_NAMES)
 
 # --- Data split ------------------------------------------------------------
-VALIDATION_SIZE = 0.10    # share of the train set kept for validation (stratified)
+VALIDATION_SIZE = 0.10    # from the train 
 
 # --- Text / sequences (provisional: update after the EDA and tokenizer analysis)
 VOCAB_SIZE = 20_000       # Tokenizer num_words — set from vocabulary coverage (Partie 2)
